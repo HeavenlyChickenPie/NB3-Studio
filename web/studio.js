@@ -10,6 +10,7 @@ const words = {
  sample:["留空使用示例","Leave empty to use the sample"],pair:["使用自己的原图时，请同时上传对应参考图。","For a custom source, add its matching reference."],
  white:["白色区域可编辑，黑色区域保留。","White areas are editable. Black areas are protected."],
  connection:["Google 官方 API · Nano Banana 3","Google API · Nano Banana 3"],
+ keyLabel:["Google API 密钥","Google API key"],
  run:["生成结果","Run task"],running:["正在请求模型…","Waiting for the model…"],
  keyFile:["与项目 .env 自动同步","Syncs with the project .env file"],
  keySaved:["密钥已与 .env 同步","Key synced with .env"],
@@ -20,7 +21,7 @@ const words = {
  done:["已保存","Saved"],sec:["秒","s"],sampleLabel:["内置示例","Bundled sample"],upload:["上传的原图","Uploaded source"],
  resultLabel:["本次生成","Generated output"],download:["下载","Download"],input:["输入","Input"],saved:["保存位置","Saved to"],
  officialOnly:["当前版本仅支持 Google 官方接口，请刷新页面后重试。","This version uses the official Google API. Refresh the page and try again."],
- key:["请输入 Google API Key。","Enter your Google API key."],
+ key:["请输入 Google API 密钥。","Enter your Google API key."],
  unsupported:["无效的图像操作。","Unknown image operation."],
  settings:["请检查提示词和输出尺寸。","Check the prompt and output size."],
  image:["无法读取图片。请使用 PNG、JPEG 或 WebP。","Use a readable PNG, JPEG or WebP image."],
@@ -62,7 +63,7 @@ function currentPrompt(){
 }
 function render(){
  document.documentElement.lang=lang==="zh"?"zh-CN":"en";
- document.title="NB3 · "+t("studio");
+ document.title="NB3-Studio · "+t("studio");
  document.querySelectorAll("[data-t]").forEach(el=>el.textContent=t(el.dataset.t));
  $("language").textContent=lang==="zh"?"English":"中文";
  options("task",Object.keys(tasks).map(k=>[k,tr(tasks[k].label)]),stateTask);
@@ -195,6 +196,9 @@ function fileData(file){
  });
 }
 const keyField=$("key");
+keyField.addEventListener("invalid",event=>{
+ event.preventDefault();status={code:"key",bad:true};showStatus();keyField.focus();
+});
 let lastSavedKey=null, keyDirty=false, keyRequest=null;
 
 function keyMessage(code){

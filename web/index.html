@@ -2,9 +2,9 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NB3 · 图像工作台</title><link rel="stylesheet" href="/style.css?v=phosphor"><script defer src="/studio.js?v=google4"></script>
+<title>NB3-Studio · 图像工作台</title><link rel="stylesheet" href="/style.css?v=phosphor"><script defer src="/studio.js?v=google5"></script>
 </head>
-<body><header><div class="bar"><a class="brand" href="/"><span class="mark" aria-hidden="true">◩</span> NB3 <span>Studio</span></a><nav><a class="current" aria-current="page" href="/" data-t="studio"></a><a href="/showcase.html" data-t="gallery"></a></nav><button class="language" type="button" id="language"></button></div></header>
+<body><header><div class="bar"><a class="brand" href="/"><span class="mark" aria-hidden="true">◩</span> NB3-<span>Studio</span></a><nav><a class="current" aria-current="page" href="/" data-t="studio"></a><a href="/showcase.html" data-t="gallery"></a></nav><button class="language" type="button" id="language"></button></div></header>
 <main><div class="heading"><h1 data-t="studio"></h1><a class="galleryLink" href="/showcase.html"><span data-t="offline"></span> ↗</a></div>
 <div class="workspace"><section class="preview"><div class="frame" id="frame"><img id="preview" alt=""></div><div class="caption"><div><small id="previewLabel"></small><h2 id="previewTitle"></h2></div><span class="dimensions" id="dimensions"></span></div>
 <div id="interactive" hidden>
@@ -19,7 +19,7 @@
 <label id="extraField"><span id="extraLabel"></span><span class="fileEntry"><b data-t="choose"></b><span id="extraName"></span></span><input class="nativeFile" id="extra" type="file" accept="image/png,image/jpeg,image/webp"><small id="extraHint"></small></label></div>
 <label><span data-t="size"></span><select id="size"></select></label>
 <div class="sectionHead divider"><h2 data-t="connection"></h2></div>
-<label><span>Google API Key</span><input id="key" type="password" required readonly autocomplete="off" spellcheck="false" aria-describedby="keySync"></label>
+<label><span data-t="keyLabel"></span><input id="key" type="password" required readonly autocomplete="off" spellcheck="false" aria-describedby="keySync"></label>
 <div class="submit"><button type="submit" class="primary" id="run"></button><small id="keySync" data-t="keyFile" role="status"></small></div></fieldset>
 <p id="status" role="status" aria-live="polite"></p></form></div>
 <section id="results" hidden><div class="sectionHead"><h2 data-t="results"></h2></div><div class="files" id="files"></div><p id="folder"></p></section>

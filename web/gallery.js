@@ -12,6 +12,8 @@ const translations = {
  "1024×1024 → 4096×4096 (16× pixels)":"1024×1024 → 4096×4096（像素数增加至 16 倍）","Image-only input":"仅输入图片",
  "Original 1K":"原始 1K","Upscaled 4K":"放大至 4K","Hover either image: both zoom 4× into the exact same spot":"将鼠标移到任一图片，两侧同步放大同一位置四倍。",
  "Layer 0":"背景层","Layer 1":"图层一","Layer 2":"图层二","Layer 3":"图层三","After edit":"编辑后","Before edit":"原图",
+ "Bottle marked on a shelf":"货架上用红框标记的瓶子","Isolated bottle on transparency":"透明背景上的瓶子抠图",
+ "Brass compass":"黄铜指南针","Compass with a verdigris finish":"带铜绿色锈迹的指南针",
  "Mask overlay":"蒙版叠加","Binary mask":"黑白蒙版","Pixel diff":"像素差异","Original 1K desk":"原始 1K 桌面","Upscaled 4K desk":"放大的 4K 桌面"
 };
 const bindings=[];
@@ -26,9 +28,12 @@ let galleryLang=localStorage.getItem("nb3.lang")==="en"?"en":"zh";
 function applyLanguage(){
  const zh=galleryLang==="zh";
  document.documentElement.lang=zh?"zh-CN":"en";
- document.title=zh?"NB3 · 示例展厅":"NB3 · Sample gallery";
+ document.title="NB3-Studio · "+(zh?"示例展厅":"Sample gallery");
  for(const [node,original,key] of bindings)node.textContent=zh?original.replace(key,translations[key]):original;
  for(const [img,en] of imgLabels)img.alt=zh?(translations[en]||en):en;
+ for(const label of document.querySelectorAll("[data-svg-text]"))label.textContent=(zh?"文字 ":"Text ")+label.dataset.svgText;
+ const fields=document.getElementById("svgFields");
+ if(fields.dataset.loadFailed)fields.textContent=zh?"示例 SVG 加载失败，请刷新页面重试。":"Could not load the sample SVG. Refresh the page to try again.";
  document.getElementById("galleryLang").textContent=zh?"English":"中文";
  document.getElementById("compareSlider").ariaLabel=zh?"原图和编辑结果比较":"Compare original and edited images";
 }

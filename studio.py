@@ -328,7 +328,7 @@ class Handler(BaseHTTPRequestHandler):
             with file.open("rb") as stream:
                 while chunk := stream.read(256 * 1024):
                     self.wfile.write(chunk)
-        except (BrokenPipeError, ConnectionResetError):
+        except (BrokenPipeError, ConnectionResetError, ConnectionAbortedError):
             pass
 
 
@@ -338,9 +338,11 @@ class StudioServer(ThreadingHTTPServer):
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--port", type=int, default=8765)
-    parser.add_argument("--open", action="store_true")
+    parser = argparse.ArgumentParser(description="启动本地图像工作台 / Start the local NB3-Studio server.")
+    parser.add_argument("--port", type=int, default=8765,
+                        help="本地端口，默认 8765 / Local port (default 8765)")
+    parser.add_argument("--open", action="store_true",
+                        help="在浏览器打开工作台 / Open the studio in your browser")
     args = parser.parse_args()
     try:
         server = StudioServer(("127.0.0.1", args.port), Handler)
