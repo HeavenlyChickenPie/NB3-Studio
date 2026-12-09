@@ -1,0 +1,19 @@
+@echo off
+setlocal
+cd /d "%~dp0"
+where python >nul 2>nul
+if errorlevel 1 (
+  echo Install Python 3.10 or newer, then open this file again.
+  pause
+  exit /b 1
+)
+python -c "import requests, PIL" >nul 2>nul
+if errorlevel 1 (
+  python -m pip install -r requirements.txt
+  if errorlevel 1 (
+    pause
+    exit /b 1
+  )
+)
+python studio.py --open
+if errorlevel 1 pause
